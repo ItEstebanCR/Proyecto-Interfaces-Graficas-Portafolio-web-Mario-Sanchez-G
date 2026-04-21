@@ -1,0 +1,523 @@
+/* FONDOS UNIFICADOS (Soluciona el error de fondo cortado) */
+.hero-bg, .about-bg, .skills-bg {
+    background: linear-gradient(180deg, rgba(30, 30, 30, 0.4) 0%, rgba(18, 18, 18, 1) 100%);
+    background-attachment: fixed; 
+    flex-grow: 1;
+}
+
+/* --- ESTILOS DE INICIO (Index) --- */
+.hero-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 100px;
+    flex-grow: 1;
+}
+
+.hero-name { font-size: 96px; font-weight: 700; line-height: 1.1; }
+.blue-text { color: #2196F3; }
+.hero-job { font-size: 32px; color: #2196F3; margin-bottom: 35px; }
+
+.btn-primary {
+    background-color: #2196F3;
+    color: white;
+    padding: 16px 55px;
+    border-radius: 35px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* --- ESTILO CORREGIDO PARA LA FOTO CIRCULAR --- */
+.image-side { 
+    position: relative; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+}
+
+.hero-profile-pic { 
+    width: 500px; 
+    height: 500px; 
+    border-radius: 50%; 
+    
+    /* ESTA ES LA CLAVE PARA QUE NO SE VEA CORTADA */
+    object-fit: cover; 
+    object-position: center; 
+    
+    z-index: 2; 
+    position: relative;
+
+}
+
+.glow-effect {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    /* Efecto de resplandor azul detrás de la foto */
+    background: radial-gradient(circle, rgba(33, 150, 243, 0.3) 0%, transparent 70%);
+    z-index: 1;
+}
+
+/* --- ESTILOS SOBRE MÍ --- */
+.title-wrapper { display: inline-block; margin-bottom: 10px; }
+.about-main-title { font-size: 80px; color: #2196F3; margin-bottom: 0; }
+.blue-line { height: 6px; background-color: #2196F3; width: 100%; }
+
+.dark-info-card {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    max-width: 650px;
+}
+
+.about-photo-container {
+    position: absolute;
+    right: 80px;
+    top: 140px;
+    height: 650px; /* Foto al 50% aprox */
+    z-index: 1;
+}
+
+.about-photo-container img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+/* --- ESTILOS HABILIDADES TÉCNICAS (CON GRÁFICAS COMPLETAS) --- */
+.skills-bg {
+    background: linear-gradient(180deg, rgba(30, 30, 30, 0.4) 0%, rgba(18, 18, 18, 1) 100%);
+    min-height: 100vh;
+}
+
+.skills-alignment-container {
+    padding-left: 100px;
+    width: 100%;
+}
+
+.skills-title-large {
+    font-size: 100px;
+    color: #2196F3;
+    font-weight: 700;
+    margin-bottom: 40px;
+    font-family: 'Roboto', sans-serif;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px 100px;
+    padding-right: 100px;
+}
+
+.skill-icon {
+    width: 45px;
+    margin-bottom: 10px;
+    filter: invert(1);
+    display: block;
+}
+
+.skill-subtitle {
+    font-size: 32px;
+    color: #2196F3;
+    margin-bottom: 15px;
+}
+
+.skill-desc {
+    font-size: 16px;
+    color: #e0e0e0;
+    line-height: 1.4;
+    margin-bottom: 25px;
+    max-width: 500px;
+}
+
+/* Estilos de las Gráficas de Barras */
+.bar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.bar-item label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: white;
+}
+
+.bar-item label span {
+    color: #999;
+}
+
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background: #2a2a2a;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #2196F3;
+    border-radius: 4px;
+}
+/* --- ESTILOS HABILIDADES BLANDAS --- */
+.soft-skills-bg {
+    background: linear-gradient(180deg, rgba(30, 30, 30, 0.4) 0%, rgba(18, 18, 18, 1) 100%);
+    min-height: 100vh;
+}
+
+.soft-skills-wrapper {
+    padding: 0 100px;
+    width: 100%;
+}
+
+.soft-skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 columnas como en la captura */
+    gap: 30px; /* Espaciado entre cuadros */
+    padding-right: 100px;
+}
+
+/* Cuadros Oscuros de la captura */
+.soft-card {
+    background: rgba(0, 0, 0, 0.5); /* Fondo negro sutil */
+    padding: 40px;
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+}
+
+.soft-card:hover {
+    transform: translateY(-5px);
+    background: rgba(33, 150, 243, 0.05); /* Brillo azul muy suave al pasar el mouse */
+}
+
+.soft-icon {
+    width: 40px;
+    margin-bottom: 20px;
+    filter: invert(1); /* Iconos blancos */
+}
+
+.soft-card h3 {
+    font-size: 32px;
+    color: #2196F3;
+    margin-bottom: 15px;
+    font-family: 'Roboto', sans-serif;
+}
+
+.soft-card p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #e0e0e0;
+    font-family: 'Averia Serif Libre', serif;
+}
+/* --- ESTILOS FORMACIÓN ACADÉMICA (Línea Corregida) --- */
+.academic-bg {
+    background: linear-gradient(180deg, rgba(30, 30, 30, 0.4) 0%, rgba(18, 18, 18, 1) 100%);
+    min-height: 100vh;
+}
+
+.academic-wrapper {
+    padding: 0 100px;
+    width: 100%;
+}
+
+.timeline-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 50px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 60px; /* Un poco más de espacio entre cuadros */
+}
+
+/* LA LÍNEA VERTICAL CORREGIDA */
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    /* Empieza debajo del 1 y termina arriba del 4 */
+    top: 22px; 
+    bottom: 22px; 
+    background-color: #2196F3;
+    z-index: 1;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+/* Lados */
+.timeline-item.left { justify-content: flex-end; padding-right: 50%; }
+.timeline-item.right { justify-content: flex-start; padding-left: 50%; }
+
+/* Cuadros de texto */
+.academic-card {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 450px;
+    width: 100%;
+}
+
+.academic-card h3 {
+    color: #2196F3;
+    font-size: 28px;
+    margin-bottom: 15px;
+    font-family: 'Roboto', sans-serif;
+}
+
+.academic-card p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #e0e0e0;
+}
+
+/* Cuadros azules de los números */
+.timeline-number {
+    width: 45px;
+    height: 45px;
+    background-color: #2196F3;
+    color: #121212;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 20px;
+    border-radius: 5px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3; /* Por encima de la línea */
+}
+
+/* Líneas horizontales conectoras */
+.connector-line {
+    width: 50px; /* Ajustado para que encaje perfecto */
+    height: 4px;
+    background-color: #2196F3;
+    flex-shrink: 0;
+}
+
+/* Eliminar la línea vertical que sobresale del 1 y el 4 */
+.timeline-item:first-child .timeline-number { z-index: 4; }
+
+/* --- ESTILOS PROYECTOS 1 --- */
+.project-bg {
+    background: linear-gradient(180deg, rgba(30, 30, 30, 0.4) 0%, rgba(18, 18, 18, 1) 100%);
+    min-height: 100vh;
+}
+
+.project-wrapper {
+    padding: 0 100px;
+    width: 100%;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 40px;
+}
+
+.project-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-subtitle {
+    font-size: 32px;
+    color: #2196F3;
+    margin-bottom: 30px;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Contenedor de imagen con brillo */
+.project-image-container {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    background: #1a1a1a;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.glow-blue {
+    box-shadow: 0px 0px 25px rgba(33, 150, 243, 0.3);
+}
+
+.project-img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* Cuadro de descripción oscuro */
+.project-desc-box {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    min-height: 250px;
+}
+
+.project-desc-box p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #e0e0e0;
+    font-family: 'Averia Serif Libre', serif;
+}
+
+/* Botones específicos de la captura */
+.btn-project {
+    padding: 15px 35px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    font-family: 'Roboto', sans-serif;
+    width: fit-content;
+    transition: 0.3s;
+}
+
+.btn-project.gray {
+    background-color: #555555;
+    color: white;
+}
+
+.btn-project.white {
+    background-color: #ffffff;
+    color: #121212;
+}
+
+.btn-project:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+/* --- ESTILOS ADICIONALES PARA BOTONES DE PROYECTOS --- */
+
+.btn-project.blue {
+    background-color: #2196F3; /* Azul solicitado */
+    color: white;
+}
+
+/* El estilo .gray y .white ya los teníamos del code anterior */
+.btn-project.gray {
+    background-color: #555555;
+    color: white;
+}
+
+/* Asegúrate de que las imágenes tengan el efecto glow si es necesario */
+.glow-blue {
+    box-shadow: 0px 0px 25px rgba(33, 150, 243, 0.4);
+}
+/* --- BOTONES ESPECÍFICOS PROYECTOS 3 --- */
+
+.btn-project.white {
+    background-color: #ffffff;
+    color: #121212;
+    border: none;
+}
+
+.btn-project.blue {
+    background-color: #2196F3;
+    color: white;
+    border: none;
+}
+
+.btn-project:hover {
+    opacity: 0.9;
+    transform: scale(1.03);
+}
+
+/* Efecto de resplandor para la segunda imagen */
+.glow-blue {
+    box-shadow: 0px 0px 30px rgba(33, 150, 243, 0.35);
+}
+
+/* Ajuste para que los cuadros de texto tengan el mismo tamaño visual */
+.project-desc-box {
+    min-height: 280px; /* Ajustado para el texto de Proyectos 3 */
+}
+/* --- ESTILOS CONTACTO --- */
+.contact-bg {
+    background: linear-gradient(180deg, rgba(30, 30, 30, 0.4) 0%, rgba(18, 18, 18, 1) 100%);
+    min-height: 100vh;
+}
+
+.contact-wrapper {
+    padding: 0 100px;
+    width: 100%;
+}
+
+.contact-intro {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 60px;
+    color: white;
+    font-family: 'Roboto', sans-serif;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+/* Tarjetas Azules de la captura */
+.contact-card {
+    background-color: #2196F3;
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-10px);
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    background-color: black;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.icon-circle img {
+    width: 30px;
+    filter: invert(1); /* Iconos blancos */
+}
+
+.contact-card h3 {
+    font-size: 26px;
+    color: black;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.contact-card p {
+    font-size: 16px;
+    color: white;
+    word-break: break-all;
+}
+
+.contact-buttons {
+    display: flex;
+    gap: 20px;
+}

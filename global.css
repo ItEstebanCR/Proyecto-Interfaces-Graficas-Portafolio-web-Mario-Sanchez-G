@@ -1,0 +1,92 @@
+/* --- CONFIGURACIÓN BASE CON ZOOM 90% --- */
+html {
+    zoom: 0.9;
+    -moz-transform: scale(0.9);
+    -moz-transform-origin: 0 0;
+    height: 100%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #121212;
+    color: white;
+    overflow-x: hidden;
+    min-height: 100%;
+}
+
+/* Fuentes */
+h1, h2, h3, h4, .logo, .nav-links a, .btn-primary {
+    font-family: 'Roboto', sans-serif;
+}
+
+p, span {
+    font-family: 'Averia Serif Libre', serif;
+}
+
+/* NAVBAR FIJA (9 botones optimizados) */
+.navbar {
+    position: fixed; 
+    top: 0;
+    width: 100%; 
+    max-width: 1440px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: space-around; 
+    align-items: center;
+    padding: 15px 0; 
+    background: rgba(18, 18, 18, 0.98);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 20px;
+    color: #2196F3; /* LOGO AZUL */
+    margin-left: 20px;
+}
+
+.logo img { width: 35px; }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+    margin-right: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.8;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.nav-links a.active, .nav-links a:hover {
+    opacity: 1;
+    color: #2196F3;
+}
+
+/* CONTENEDOR UNIFICADO (Evita cortes de fondo) */
+.section-figma {
+    width: 100%;
+    max-width: 1440px;
+    min-height: 100vh; /* Siempre ocupa el alto total de la pantalla */
+    margin: 0 auto;
+    position: relative;
+    padding-top: 140px;
+    display: flex;
+    flex-direction: column;
+}
